@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رتّب طاقتك | Focus My Energy</title>
+
+  <!-- تحميل خطوط عربية حديثة وخط Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // إعدادات Tailwind لدعم الوضع الليلي والخط العربي
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200 antialiased">
+
+  <!-- الشريط العلوي (Header) -->
+  <header class="sticky top-0 z-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <!-- الشعار -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-sky-500 text-white grid place-items-center shadow-md shadow-blue-500/25 shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div>
+          <span class="block text-lg font-extrabold leading-tight tracking-tight">رتّب طاقتك</span>
+          <span class="hidden sm:block text-xs text-slate-500 dark:text-slate-400">Focus My Energy — مهمة واحدة مناسبة لحالتك الآن</span>
+        </div>
+      </div>
+
+      <!-- أزرار التحكم السريعة -->
+      <nav class="flex items-center gap-2" aria-label="أدوات سريعة">
+        <button
+          type="button"
+          id="sampleBtn"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span>أمثلة جاهزة</span>
+        </button>
+
+        <button
+          type="button"
+          id="themeBtn"
+          aria-label="تبديل الوضع الليلي والنهاري"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition cursor-pointer"
+        >
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeText">داكن</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- قسم اختيار مستوى الطاقة -->
+    <section aria-labelledby="energyHeading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="mb-4">
+        <h1 id="energyHeading" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+          كيف مستوى طاقتك الذهنية الآن؟
+        </h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          اختر حالتك الحقيقية وسنرشح لك مهمة واحدة فقط تبدأ بها فوراً بدون تشتت.
+        </p>
+      </div>
+
+      <!-- بطاقات مستويات الطاقة -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" role="group" aria-label="مستوى الطاقة الحالي">
+        <!-- تركيز عالي -->
+        <button
+          type="button"
+          data-energy="sharp"
+          aria-pressed="false"
+          class="energy-card text-start p-4 rounded-2xl border-2 border-transparent bg-slate-50 dark:bg-slate-800/70 hover:border-slate-300 dark:hover:border-slate-600 transition-all cursor-pointer flex flex-col gap-1.5"
+        >
+          <div class="flex items-center justify-between gap-2 w-full">
+            <span class="font-extrabold text-base">⚡ تركيز عالي (فايق)</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-200 dark:bg-red-950/60 dark:text-red-400 dark:border-red-900">عمل عميق</span>
+          </div>
+          <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            ذهنك صافٍ ومستعد للتفكير الإبداعي، الكتابة، وحل المشكلات المعقدة.
+          </span>
+        </button>
+
+        <!-- طاقة متوسطة -->
+        <button
+          type="button"
+          data-energy="steady"
+          aria-pressed="true"
+          class="energy-card text-start p-4 rounded-2xl border-2 border-transparent bg-slate-50 dark:bg-slate-800/70 hover:border-slate-300 dark:hover:border-slate-600 transition-all cursor-pointer flex flex-col gap-1.5"
+        >
+          <div class="flex items-center justify-between gap-2 w-full">
+            <span class="font-extrabold text-base">⚖️ طاقة متوسطة (مستقر)</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-400 dark:border-amber-900">عمل متوسط</span>
+          </div>
+          <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            تركيز جيد للتنفيذ المنظم، المراجعة، التعديل، والردود المهمة.
+          </span>
+        </button>
+
+        <!-- مرهق / فاصل -->
+        <button
+          type="button"
+          data-energy="fried"
+          aria-pressed="false"
+          class="energy-card text-start p-4 rounded-2xl border-2 border-transparent bg-slate-50 dark:bg-slate-800/70 hover:border-slate-300 dark:hover:border-slate-600 transition-all cursor-pointer flex flex-col gap-1.5"
+        >
+          <div class="flex items-center justify-between gap-2 w-full">
+            <span class="font-extrabold text-base">🪫 مرهق (فاصل)</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-900">مهام خفيفة</span>
+          </div>
+          <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            طاقتك منخفضة؛ الأفضل إنجاز المهام الروتينية البسيطة وحماية المهام الصعبة لاحقاً.
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- مساحة العمل: التوصية الذكية + إدارة المهام -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- عمود التوصية الذكية (7 أعمدة) -->
+      <section aria-labelledby="recHeading" class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <h2 id="recHeading" class="text-lg font-extrabold">التوصية الذكية لحالتك الآن</h2>
+          <span id="energySummaryBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-400 dark:border-amber-900">
+            طاقة متوسطة ⚖️
+          </span>
+        </div>
+
+        <!-- منطقة عرض التوصية -->
+        <div id="recommendationArea" class="space-y-4"></div>
+      </section>
+
+      <!-- عمود إدارة المهام (5 أعمدة) -->
+      <section aria-labelledby="tasksHeading" class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <h2 id="tasksHeading" class="text-lg font-extrabold">قائمة مهامك</h2>
+          <span id="pendingCount" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+            0 متبقية
+          </span>
+        </div>
+
+        <!-- نموذج إضافة مهمة جديدة -->
+        <form id="taskForm" class="space-y-3.5 pb-5 mb-5 border-b border-slate-200 dark:border-slate-800" novalidate>
+          <div>
+            <label for="taskTitle" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">
+              اسم المهمة
+            </label>
+            <input
+              type="text"
+              id="taskTitle"
+              maxlength="120"
+              placeholder="مثال: كتابة خطة المشروع، مراجعة البريد..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm transition"
+              required
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="taskTier" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">
+                المجهود الذهني
+              </label>
+              <select
+                id="taskTier"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm cursor-pointer"
+              >
+                <option value="deep">🔴 عمل عميق (إبداع / تفكير)</option>
+                <option value="steady" selected>🟡 عمل متوسط (تنفيذ / مراجعة)</option>
+                <option value="low">🟢 مهام خفيفة (روتين / تنظيم)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="taskTime" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">
+                الوقت المتوقع
+              </label>
+              <select
+                id="taskTime"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm cursor-pointer"
+              >
+                <option value="5">~5 دقائق</option>
+                <option value="10">~10 دقائق</option>
+                <option value="25" selected>~25 دقيقة</option>
+                <option value="45">~45 دقيقة</option>
+                <option value="60">ساعة أو أكثر</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2.5 cursor-pointer select-none text-sm font-semibold text-slate-700 dark:text-slate-300 pt-1">
+            <input type="checkbox" id="taskUrgent" class="w-4 h-4 rounded accent-rose-600 cursor-pointer" />
+            <span>موعد نهائي اليوم (عاجل ولا يحتمل التأجيل)</span>
+          </label>
+
+          <!-- رسالة تنبيه خطأ الإدخال -->
+          <div id="formFeedback" role="alert" aria-live="polite" class="text-xs font-bold text-rose-600 dark:text-rose-400 min-h-[1rem]"></div>
+
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>إضافة المهمة</span>
+          </button>
+        </form>
+
+        <!-- أزرار تصفية المهام -->
+        <div class="flex flex-wrap gap-1.5 mb-3.5" role="tablist" aria-label="تصفية المهام">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-blue-600 text-white">الكل</button>
+          <button type="button" data-filter="deep" class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">🔴 عميق</button>
+          <button type="button" data-filter="steady" class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">🟡 متوسط</button>
+          <button type="button" data-filter="low" class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">🟢 خفيف</button>
+        </div>
+
+        <!-- قائمة المهام -->
+        <ul id="taskList" class="space-y-2.5 max-h-[420px] overflow-y-auto pl-1"></ul>
+
+        <!-- إحصائيات سريعة ومسح المنجز -->
+        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mt-4 pt-3.5 border-t border-slate-200 dark:border-slate-800">
+          <span id="completedStats">المنجز: 0</span>
+          <button type="button" id="clearCompletedBtn" class="text-blue-600 dark:text-blue-400 font-bold hover:underline cursor-pointer">
+            حذف المهام المنجزة
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- التذييل (Footer) -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-6xl mx-auto px-4">
+      تُحفظ مهامك وإعداداتك تلقائياً على متصفحك المحلي.
+    </div>
+  </footer>
+
+  <!-- إشعار عائم (Toast) بديل لـ alert -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-lg transition-all duration-300 z-50"
+  ></div>
+
+  <!-- منطق التطبيق الكامل -->
+  <script>
+    (function () {
+      // مفاتيح التخزين المحلي
+      const STORAGE_KEY = "focus_my_energy_tasks_v2";
+      const ENERGY_KEY = "focus_my_energy_state_v2";
+      const THEME_KEY = "focus_my_energy_theme_v2";
+
+      // بيانات تصنيفات المجهود الذهني
+      const TIER_META = {
+        deep: {
+          label: "عمل عميق",
+          dot: "🔴",
+          badgeClass: "bg-red-50 text-red-600 border-red-200 dark:bg-red-950/60 dark:text-red-400 dark:border-red-900",
+          saveHint: "احفظها لوقت ذروة تركيزك عندما يكون ذهنك صافياً."
+        },
+        steady: {
+          label: "عمل متوسط",
+          dot: "🟡",
+          badgeClass: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-400 dark:border-amber-900",
+          saveHint: "مناسبة لفترة عمل مستقرة أو بعد استراحة قصيرة."
+        },
+        low: {
+          label: "مهام خفيفة",
+          dot: "🟢",
+          badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-900",
+          saveHint: "ممتازة لأوقات الإرهاق أو بين المهام الكبيرة."
+        }
+      };
+
+      // بيانات حالات الطاقة وأولوية الترشيح لكل حالة
+      const ENERGY_META = {
+        sharp: {
+          label: "تركيز عالي ⚡",
+          badgeClass: "bg-red-50 text-red-600 border-red-200 dark:bg-red-950/60 dark:text-red-400 dark:border-red-900",
+          priorityOrder: ["deep", "steady", "low"]
+        },
+        steady: {
+          label: "طاقة متوسطة ⚖️",
+          badgeClass: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-400 dark:border-amber-900",
+          priorityOrder: ["steady", "low", "deep"]
+        },
+        fried: {
+          label: "مرهق / فاصل 🪫",
+          badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-900",
+          priorityOrder: ["low", "steady", "deep"]
+        }
+      };
+
+      // الحالة العامة للتطبيق
+      let tasks = loadTasks();
+      let currentEnergy = safeGetStorage(ENERGY_KEY) || "steady";
+      let currentFilter = "all";
+
+      // حالة مؤقت التركيز
+      let timerSeconds = 15 * 60;
+      let timerInterval = null;
+      let timerRunning = false;
+
+      // عناصر DOM
+      const energyButtons = document.querySelectorAll(".energy-card");
+      const recommendationArea = document.getElementById("recommendationArea");
+      const energySummaryBadge = document.getElementById("energySummaryBadge");
+      const taskForm = document.getElementById("taskForm");
+      const taskTitleInput = document.getElementById("taskTitle");
+      const taskTierSelect = document.getElementById("taskTier");
+      const taskTimeSelect = document.getElementById("taskTime");
+      const taskUrgentCheckbox = document.getElementById("taskUrgent");
+      const formFeedback = document.getElementById("formFeedback");
+      const taskListEl = document.getElementById("taskList");
+      const pendingCountEl = document.getElementById("pendingCount");
+      const completedStatsEl = document.getElementById("completedStats");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const clearCompletedBtn = document.getElementById("clearCompletedBtn");
+      const sampleBtn = document.getElementById("sampleBtn");
+      const themeBtn = document.getElementById("themeBtn");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeText = document.getElementById("themeText");
+      const toastEl = document.getElementById("toast");
+
+      /** قراءة آمنة من localStorage مع معالجة الأخطاء */
+      function safeGetStorage(key) {
+        try {
+          return localStorage.getItem(key);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      /** كتابة آمنة في localStorage مع معالجة الأخطاء */
+      function safeSetStorage(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch (err) {
+          // تجاهل في حال كان التخزين المحلي معطلاً
+        }
+      }
+
+      /** تحميل المهام المحفوظة */
+      function loadTasks() {
+        try {
+          const raw = safeGetStorage(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (err) {
+          console.error("Error loading tasks:", err);
+        }
+        return [];
+      }
+
+      /** حفظ المهام الحالية */
+      function saveTasks() {
+        safeSetStorage(STORAGE_KEY, JSON.stringify(tasks));
+      }
+
+      /** إظهار إشعار Toast مؤقت */
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove("opacity-0", "translate-y-4");
+        toastEl.classList.add("opacity-100", "translate-y-0");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toastEl.classList.add("opacity-0", "translate-y-4");
+          toastEl.classList.remove("opacity-100", "translate-y-0");
+        }, 2400);
+      }
+
+      /** حماية النصوص من حقن HTML */
+      function escapeHtml(str) {
+        const div = document.createElement("div");
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      /** تنسيق المدة الزمنية للمهمة */
+      function formatTime(mins) {
+        return Number(mins) >= 60 ? "ساعة+" : `~${mins} د`;
+      }
+
+      /** تنسيق عرض المؤقت MM:SS */
+      function formatTimer(totalSec) {
+        const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
+        const s = String(totalSec % 60).padStart(2, "0");
+        return `${m}:${s}`;
+      }
+
+      /** إيقاف المؤقت */
+      function stopTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerRunning = false;
+      }
+
+      /** تطبيق الوضع الليلي أو النهاري */
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.documentElement.classList.toggle("dark", isDark);
+        safeSetStorage(THEME_KEY, theme);
+        themeIcon.textContent = isDark ? "☀️" : "🌙";
+        themeText.textContent = isDark ? "فاتح" : "داكن";
+      }
+
+      // تهيئة الوضع الليلي بناءً على اختيار المستخدم أو تفضيل النظام
+      const savedTheme = safeGetStorage(THEME_KEY) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      applyTheme(savedTheme);
+
+      themeBtn.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.contains("dark");
+        applyTheme(isDark ? "light" : "dark");
+      });
+
+      /** تحديث مظهر بطاقات الطاقة */
+      function updateEnergyUI() {
+        energyButtons.forEach((btn) => {
+          const isSelected = btn.dataset.energy === currentEnergy;
+          btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+          if (isSelected) {
+            btn.classList.add("border-blue-600", "dark:border-blue-500", "bg-blue-50/70", "dark:bg-blue-950/40", "shadow-sm");
+            btn.classList.remove("border-transparent", "bg-slate-50", "dark:bg-slate-800/70");
+          } else {
+            btn.classList.remove("border-blue-600", "dark:border-blue-500", "bg-blue-50/70", "dark:bg-blue-950/40", "shadow-sm");
+            btn.classList.add("border-transparent", "bg-slate-50", "dark:bg-slate-800/70");
+          }
+        });
+
+        const meta = ENERGY_META[currentEnergy] || ENERGY_META.steady;
+        energySummaryBadge.textContent = meta.label;
+        energySummaryBadge.className = `text-xs font-bold px-3 py-1 rounded-full border ${meta.badgeClass}`;
+      }
+
+      energyButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentEnergy = btn.dataset.energy;
+          safeSetStorage(ENERGY_KEY, currentEnergy);
+          stopTimer();
+          timerSeconds = currentEnergy === "fried" ? 10 * 60 : currentEnergy === "sharp" ? 25 * 60 : 15 * 60;
+          updateEnergyUI();
+          renderRecommendation();
+        });
+      });
+
+      /**
+       * خوارزمية الترشيح (Focus My Energy):
+       * 1. تعطي الأولوية للمهام العاجلة اليوم مع خطوة بداية سهلة لو الطاقة منخفضة.
+       * 2. تطابق المهام غير العاجلة مع مستوى الطاقة الحالي.
+       * 3. تستخرج "إنجاز سريع" (مهمة خفيفة <= 10 دقائق) لرفع الحماس.
+       * 4. تؤجل باقي المهام لوقت أنسب.
+       */
+      function pickRecommendation(openTasks) {
+        if (openTasks.length === 0) return null;
+
+        const order = (ENERGY_META[currentEnergy] || ENERGY_META.steady).priorityOrder;
+        const urgentTasks = openTasks.filter((t) => t.urgent);
+        let doNow = null;
+        let isUrgentOverride = false;
+
+        if (urgentTasks.length > 0) {
+          for (const tier of order) {
+            const match = urgentTasks.find((t) => t.tier === tier);
+            if (match) {
+              doNow = match;
+              break;
+            }
+          }
+          if (!doNow) doNow = urgentTasks[0];
+
+          if (currentEnergy === "fried" && (doNow.tier === "deep" || doNow.tier === "steady")) {
+            isUrgentOverride = true;
+          } else if (currentEnergy === "steady" && doNow.tier === "deep") {
+            isUrgentOverride = true;
+          }
+        } else {
+          for (const tier of order) {
+            const match = openTasks.find((t) => t.tier === tier);
+            if (match) {
+              doNow = match;
+              break;
+            }
+          }
+        }
+
+        const quickWin = openTasks.find(
+          (t) => t.id !== doNow.id && t.tier === "low" && Number(t.time) <= 10
+        ) || null;
+
+        const saveForLater = openTasks.filter(
+          (t) => t.id !== doNow.id && (!quickWin || t.id !== quickWin.id)
+        );
+
+        return { doNow, isUrgentOverride, quickWin, saveForLater };
+      }
+
+      /** توليد نص التبرير المناسب لسبب اختيار المهمة */
+      function getReasonText(task, isUrgentOverride) {
+        if (isUrgentOverride) {
+          return "في العادة كنا سنؤجل هذه المهمة لوقت تركيز أعلى، لكن لأن موعدها النهائي اليوم، ابدأ بأصغر خطوة ممكنة لمدة 10 دقائق فقط لكسر الجمود.";
+        }
+        if (currentEnergy === "sharp") {
+          if (task.tier === "deep") {
+            return "أنت في قمة تركيزك الآن؛ استثمر هذه الطاقة في أهم مهمة تتطلب تفكيراً عميقاً قبل استهلاكها في مهام روتينية.";
+          }
+          return "لا توجد مهام عمل عميق حالياً، لذا اخترنا لك أعلى مهمة قيمة متاحة لإنجازها بسرعة وكفاءة.";
+        }
+        if (currentEnergy === "steady") {
+          if (task.tier === "steady") {
+            return "تناسب تركيزك المستقر حالياً؛ تحتاج تنفيذاً منظماً بدون استنزاف إبداعي مرهق.";
+          }
+          if (task.tier === "low") {
+            return "مهمة خفيفة ومناسبة للحفاظ على إيقاع إنجازك دون ضغط ذهني.";
+          }
+          return "هذه هي المهمة المتبقية الأهم؛ قسّمها إلى جزء بسيط مدته 15 دقيقة لتنجزها بسلاسة.";
+        }
+        if (task.tier === "low") {
+          return "اختيار ذكي لطاقتك الحالية؛ مهمة خفيفة تمنحك إحساساً بالإنجاز دون إرهاق ذهنك، وتحمي المهام الثقيلة لوقت أفضل.";
+        }
+        return "طاقتك منخفضة حالياً؛ إن أردت البدء فيها فاجعل هدفك 10 دقائق فقط كخطوة أولى، أو خذ استراحة قصيرة أولاً.";
+      }
+
+      /** عرض قسم التوصية الذكية */
+      function renderRecommendation() {
+        const openTasks = tasks.filter((t) => !t.completed);
+        const rec = pickRecommendation(openTasks);
+
+        if (!rec) {
+          recommendationArea.innerHTML = `
+            <div class="text-center py-10 px-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-300 dark:border-slate-700">
+              <p class="font-extrabold text-base mb-1">لا توجد مهام مفتوحة حالياً 🎉</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">أضف 2 أو 3 مهام من القائمة المجاورة، وسنختار لك المهمة الأنسب لطاقتك الآن.</p>
+              <button type="button" id="emptySampleBtn" class="px-4 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+                جرّب بمهام جاهزة
+              </button>
+            </div>
+          `;
+          const emptyBtn = document.getElementById("emptySampleBtn");
+          if (emptyBtn) emptyBtn.addEventListener("click", loadSampleTasks);
+          return;
+        }
+
+        const { doNow, isUrgentOverride, quickWin, saveForLater } = rec;
+        const tier = TIER_META[doNow.tier];
+        const reason = getReasonText(doNow, isUrgentOverride);
+
+        let html = `
+          <!-- بطاقة ابدأ الآن -->
+          <article class="rounded-2xl p-5 bg-gradient-to-br from-blue-50/90 to-white dark:from-blue-950/40 dark:to-slate-900 border-2 border-blue-600 dark:border-blue-500 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-extrabold">
+                ابدأ بهذه المهمة الآن
+              </span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${tier.badgeClass}">${tier.dot} ${tier.label}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${formatTime(doNow.time)}</span>
+                ${doNow.urgent ? '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">عاجل اليوم</span>' : ""}
+              </div>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2 leading-snug">
+              ${escapeHtml(doNow.title)}
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+              ${reason}
+            </p>
+
+            ${isUrgentOverride ? `
+              <div class="mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900 text-xs sm:text-sm font-bold text-rose-700 dark:text-rose-300">
+                💡 خطوة بداية سريعة (10 دقائق): افتح الملف واكتب 3 نقاط أولية فقط دون البحث عن الكمال.
+              </div>
+            ` : ""}
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                data-complete-id="${doNow.id}"
+                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition cursor-pointer shadow-sm"
+              >
+                ✓ أتممت هذه المهمة
+              </button>
+              <button
+                type="button"
+                id="toggleTimerBtn"
+                class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-sm font-bold transition cursor-pointer"
+              >
+                ${timerRunning ? "⏸ إيقاف المؤقت" : "▶ مؤقت تركيز"}
+              </button>
+            </div>
+
+            <!-- شريط المؤقت -->
+            <div class="mt-4 pt-4 border-t border-dashed border-slate-300 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="block text-xs text-slate-500 dark:text-slate-400">مؤقت البداية السريعة</span>
+                <span id="timerDisplay" class="text-2xl font-extrabold tracking-wider tabular-nums text-slate-900 dark:text-white">
+                  ${formatTimer(timerSeconds)}
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-preset="10" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer">10 د</button>
+                <button type="button" data-preset="15" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer">15 د</button>
+                <button type="button" data-preset="25" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer">25 د</button>
+              </div>
+            </div>
+          </article>
+        `;
+
+        if (quickWin) {
+          html += `
+            <!-- بطاقة إنجاز سريع -->
+            <article class="rounded-2xl p-4 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">⚡ إنجاز سريع لرفع الحماس (أقل من 10 دقائق)</span>
+                <button type="button" data-complete-id="${quickWin.id}" class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer">تم ✓</button>
+              </div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white">${escapeHtml(quickWin.title)}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">مهمة خفيفة يمكنك إنهاؤها بسرعة لتصفية ذهنك.</div>
+            </article>
+          `;
+        }
+
+        if (saveForLater.length > 0) {
+          html += `
+            <!-- المهام المؤجلة لوقت أنسب -->
+            <div class="pt-1">
+              <h3 class="text-xs font-extrabold text-slate-500 dark:text-slate-400 mb-2.5">
+                مؤجلة لوقت أنسب (${saveForLater.length})
+              </h3>
+              <ul class="space-y-2">
+                ${saveForLater.map((item) => {
+                  const tMeta = TIER_META[item.tier];
+                  return `
+                    <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
+                      <div>
+                        <div class="font-bold text-sm text-slate-800 dark:text-slate-100">${escapeHtml(item.title)}</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${tMeta.saveHint}</div>
+                      </div>
+                      <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border shrink-0 ${tMeta.badgeClass}">${tMeta.dot} ${tMeta.label}</span>
+                    </li>
+                  `;
+                }).join("")}
+              </ul>
+            </div>
+          `;
+        }
+
+        recommendationArea.innerHTML = html;
+
+        // ربط أحداث الأزرار داخل التوصية
+        recommendationArea.querySelectorAll("[data-complete-id]").forEach((btn) => {
+          btn.addEventListener("click", () => toggleTaskComplete(btn.dataset.completeId));
+        });
+
+        const toggleTimerBtn = document.getElementById("toggleTimerBtn");
+        if (toggleTimerBtn) {
+          toggleTimerBtn.addEventListener("click", handleTimerToggle);
+        }
+
+        recommendationArea.querySelectorAll("[data-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            stopTimer();
+            timerSeconds = Number(btn.dataset.preset) * 60;
+            const display = document.getElementById("timerDisplay");
+            if (display) display.textContent = formatTimer(timerSeconds);
+            const tBtn = document.getElementById("toggleTimerBtn");
+            if (tBtn) tBtn.textContent = "▶ مؤقت تركيز";
+          });
+        });
+      }
+
+      /** تشغيل أو إيقاف مؤقت التركيز */
+      function handleTimerToggle() {
+        const display = document.getElementById("timerDisplay");
+        const tBtn = document.getElementById("toggleTimerBtn");
+
+        if (timerRunning) {
+          stopTimer();
+          if (tBtn) tBtn.textContent = "▶ استكمال المؤقت";
+          return;
+        }
+
+        if (timerSeconds <= 0) timerSeconds = 15 * 60;
+        timerRunning = true;
+        if (tBtn) tBtn.textContent = "⏸ إيقاف المؤقت";
+
+        timerInterval = setInterval(() => {
+          timerSeconds -= 1;
+          if (display) display.textContent = formatTimer(Math.max(0, timerSeconds));
+          if (timerSeconds <= 0) {
+            stopTimer();
+            if (tBtn) tBtn.textContent = "▶ مؤقت تركيز";
+            showToast("انتهى وقت الجلسة! أحسنت البداية 👏");
+          }
+        }, 1000);
+      }
+
+      /** عرض قائمة المهام */
+      function renderTasks() {
+        const pending = tasks.filter((t) => !t.completed).length;
+        const completed = tasks.length - pending;
+
+        pendingCountEl.textContent = `${pending} متبقية`;
+        completedStatsEl.textContent = `المنجز: ${completed} من ${tasks.length}`;
+        clearCompletedBtn.style.visibility = completed > 0 ? "visible" : "hidden";
+
+        const filtered = tasks.filter((t) => currentFilter === "all" || t.tier === currentFilter);
+
+        if (filtered.length === 0) {
+          taskListEl.innerHTML = `
+            <li class="text-center py-6 px-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-dashed border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400">
+              لا توجد مهام في هذا التصنيف.
+            </li>
+          `;
+          return;
+        }
+
+        const sorted = [...filtered].sort((a, b) => Number(a.completed) - Number(b.completed));
+
+        taskListEl.innerHTML = sorted.map((task) => {
+          const tier = TIER_META[task.tier];
+          return `
+            <li class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between gap-2.5 transition ${task.completed ? "opacity-55" : ""}">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <input
+                  type="checkbox"
+                  ${task.completed ? "checked" : ""}
+                  data-id="${task.id}"
+                  aria-label="تحديد المهمة كمنجزة: ${escapeHtml(task.title)}"
+                  class="task-check w-4 h-4 mt-1 rounded accent-emerald-600 cursor-pointer shrink-0"
+                />
+                <div class="min-w-0">
+                  <div class="font-bold text-sm break-words ${task.completed ? "line-through text-slate-500" : "text-slate-800 dark:text-slate-100"}">
+                    ${escapeHtml(task.title)}
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${tier.badgeClass}">${tier.dot} ${tier.label}</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${formatTime(task.time)}</span>
+                    ${task.urgent ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">عاجل</span>' : ""}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-delete="${task.id}"
+                aria-label="حذف المهمة"
+                class="delete-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition cursor-pointer shrink-0"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                  <path d="M10 11v6M14 11v6"></path>
+                </svg>
+              </button>
+            </li>
+          `;
+        }).join("");
+
+        taskListEl.querySelectorAll(".task-check").forEach((cb) => {
+          cb.addEventListener("change", () => toggleTaskComplete(cb.dataset.id));
+        });
+
+        taskListEl.querySelectorAll(".delete-btn").forEach((btn) => {
+          btn.addEventListener("click", () => deleteTask(btn.dataset.delete));
+        });
+      }
+
+      /** تبديل حالة إتمام المهمة */
+      function toggleTaskComplete(id) {
+        const task = tasks.find((t) => t.id === id);
+        if (!task) return;
+        task.completed = !task.completed;
+        if (task.completed) {
+          stopTimer();
+          showToast("عاش! تم إنجاز المهمة ✓");
+        }
+        saveTasks();
+        renderTasks();
+        renderRecommendation();
+      }
+
+      /** حذف مهمة */
+      function deleteTask(id) {
+        tasks = tasks.filter((t) => t.id !== id);
+        saveTasks();
+        renderTasks();
+        renderRecommendation();
+        showToast("تم حذف المهمة");
+      }
+
+      /** إضافة مهام تجريبية جاهزة */
+      function loadSampleTasks() {
+        const now = Date.now();
+        const samples = [
+          { id: "s1_" + now, title: "كتابة مسودة خطة الربع القادم", tier: "deep", time: 45, urgent: false, completed: false },
+          { id: "s2_" + now, title: "مراجعة العرض التقديمي وإضافة التعديلات", tier: "steady", time: 25, urgent: true, completed: false },
+          { id: "s3_" + now, title: "الرد على رسالة تأكيد موعد الاجتماع", tier: "low", time: 5, urgent: false, completed: false },
+          { id: "s4_" + now, title: "ترتيب فواتير ومصاريف الأسبوع", tier: "low", time: 10, urgent: false, completed: false }
+        ];
+        tasks = [...samples, ...tasks];
+        saveTasks();
+        renderTasks();
+        renderRecommendation();
+        showToast("تمت إضافة 4 مهام تجريبية");
+      }
+
+      // إضافة مهمة من النموذج
+      taskForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = taskTitleInput.value.trim();
+        if (!title) {
+          formFeedback.textContent = "يرجى كتابة اسم المهمة أولاً.";
+          taskTitleInput.focus();
+          return;
+        }
+        formFeedback.textContent = "";
+
+        const newTask = {
+          id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          title,
+          tier: taskTierSelect.value,
+          time: Number(taskTimeSelect.value),
+          urgent: taskUrgentCheckbox.checked,
+          completed: false
+        };
+
+        tasks.unshift(newTask);
+        saveTasks();
+        taskForm.reset();
+        taskTierSelect.value = "steady";
+        taskTimeSelect.value = "25";
+        renderTasks();
+        renderRecommendation();
+        showToast("تمت إضافة المهمة بنجاح");
+      });
+
+      // تصفية قائمة المهام
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.dataset.filter;
+          filterButtons.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? "filter-btn px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-blue-600 text-white"
+              : "filter-btn px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
+          });
+          renderTasks();
+        });
+      });
+
+      clearCompletedBtn.addEventListener("click", () => {
+        tasks = tasks.filter((t) => !t.completed);
+        saveTasks();
+        renderTasks();
+        renderRecommendation();
+        showToast("تم مسح المهام المنجزة");
+      });
+
+      sampleBtn.addEventListener("click", loadSampleTasks);
+
+      // التشغيل المبدئي
+      updateEnergyUI();
+      renderTasks();
+      renderRecommendation();
+    })();
+  </script>
+</body>
+</html>
